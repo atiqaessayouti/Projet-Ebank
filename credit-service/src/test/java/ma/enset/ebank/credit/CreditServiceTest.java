@@ -1,0 +1,10 @@
+package ma.enset.ebank.credit;
+import java.math.BigDecimal; import java.util.*; import org.junit.jupiter.api.*; import static org.junit.jupiter.api.Assertions.*; import static org.mockito.Mockito.*; import com.fasterxml.jackson.databind.ObjectMapper; import org.springframework.web.server.ResponseStatusException;
+class CreditServiceTest {
+ CreditRepository credits=mock(CreditRepository.class); TelegramLinkRepository links=mock(TelegramLinkRepository.class); OutboxRepository outbox=mock(OutboxRepository.class); CreditService service=new CreditService(credits,links,outbox,new ObjectMapper().findAndRegisterModules());
+ @Test void depositCreatesPendingAndEvent(){var x=service.createAngular("client-a",new CreditService.Deposit(new BigDecimal("5000.00"),12));assertEquals("EN_ATTENTE",x.status());assertEquals("client-a",x.clientId());assertEquals("ANGULAR",x.channel());verify(credits).save(any(Credit.class));verify(outbox).save(any(OutboxEvent.class));}
+ @Test void invalidDepositCreatesNothing(){assertThrows(ResponseStatusException.class,()->service.createAngular("a",new CreditService.Deposit(BigDecimal.ZERO,12)));verifyNoInteractions(credits,outbox);}
+ @Test void telegramRequiresLink(){when(links.lockByTelegramId(10L)).thenReturn(Optional.empty());assertThrows(ResponseStatusException.class,()->service.createTelegram(10L,BigDecimal.TEN,6,"attempt"));verifyNoInteractions(credits,outbox);}
+ @Test void cannotReadAnotherClientsCredit(){when(credits.findByReferenceAndClientId("ref","b")).thenReturn(Optional.empty());assertEquals(404,assertThrows(ResponseStatusException.class,()->service.one("b","ref")).getStatusCode().value());}
+ @Test void decisionIsFinal(){Credit c=new Credit();c.status="ACCEPTEE";when(credits.lockByReference("ref")).thenReturn(Optional.of(c));assertEquals(409,assertThrows(ResponseStatusException.class,()->service.decide("ref","advisor",new CreditService.Decision("REFUSEE","motif"))).getStatusCode().value());verifyNoInteractions(outbox);}
+}
