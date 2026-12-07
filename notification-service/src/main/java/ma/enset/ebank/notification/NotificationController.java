@@ -1,0 +1,3 @@
+package ma.enset.ebank.notification;
+import java.util.*; import org.springframework.web.bind.annotation.*; import org.springframework.security.core.annotation.AuthenticationPrincipal; import org.springframework.security.oauth2.jwt.Jwt;
+@RestController @RequestMapping("/api/client/notifications") public class NotificationController {private final NotificationRepository repo;public NotificationController(NotificationRepository r){repo=r;} @GetMapping List<Notification> mine(@AuthenticationPrincipal Jwt j){return repo.findByClientIdOrderByCreatedAtDesc(j.getSubject());}}

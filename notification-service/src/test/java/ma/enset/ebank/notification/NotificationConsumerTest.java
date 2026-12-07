@@ -1,0 +1,5 @@
+package ma.enset.ebank.notification;
+import org.junit.jupiter.api.Test; import static org.mockito.Mockito.*; import com.fasterxml.jackson.databind.ObjectMapper; import org.apache.kafka.clients.consumer.ConsumerRecord;
+class NotificationConsumerTest {
+ @Test void duplicateEventDoesNotCreateSecondNotification() throws Exception {var repo=mock(NotificationRepository.class);when(repo.existsById("e1")).thenReturn(false,true);var service=new NotificationConsumer(repo,new ObjectMapper());var record=new ConsumerRecord<String,String>("credit.decided",0,0,"ref","{\"eventId\":\"e1\",\"reference\":\"ref\",\"clientId\":\"client-a\",\"type\":\"DECIDED\",\"status\":\"ACCEPTEE\",\"reason\":\"ok\"}");service.consume(record);service.consume(record);verify(repo,times(1)).saveAndFlush(any(Notification.class));}
+}
