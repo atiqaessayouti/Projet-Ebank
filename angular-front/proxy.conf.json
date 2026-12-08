@@ -1,0 +1,12 @@
+{
+  "/credit-service/**": {
+    "target": "http://localhost:9999",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/notification-service/**": {
+    "target": "http://localhost:9999",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
