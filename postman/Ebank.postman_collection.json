@@ -1,0 +1,292 @@
+{
+  "info": {
+    "name": "Ebank - Spring Cloud et Spring AI MCP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Partie 1 - Backend",
+      "item": [
+        {
+          "name": "Liste clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{customer}}/customers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Client 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{customer}}/customers/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Creer client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{customer}}/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Client Demo D\",\n  \"email\": \"d@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Liste comptes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ebank}}/accounts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compte et client via Feign",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ebank}}/accounts/ACC-001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Comptes client 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ebank}}/accounts?customerId=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Creer compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{ebank}}/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"balance\": 4500,\n  \"type\": \"CURRENT_ACCOUNT\",\n  \"customerId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gateway clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/customer-service/customers"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gateway comptes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/ebank-service/accounts"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Circuit Breaker (arreter Customer avant)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{ebank}}/accounts/ACC-001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partie 2 - Chatbot REST",
+      "item": [
+        {
+          "name": "Liste clients via IA",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{bot}}/chat?query=Liste%20les%20clients"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compte via IA et Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{gateway}}/ebank-bot/chat?query=Donne%20le%20compte%20ACC-001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "customer",
+      "value": "http://localhost:8056"
+    },
+    {
+      "key": "ebank",
+      "value": "http://localhost:8057"
+    },
+    {
+      "key": "gateway",
+      "value": "http://localhost:9999"
+    },
+    {
+      "key": "bot",
+      "value": "http://localhost:8058"
+    }
+  ]
+}
