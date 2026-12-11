@@ -173,3 +173,134 @@ Les captures ne sont pas fournies ni simulées : les produire lors du lancement 
 - Spring AI 1.1 : https://docs.spring.io/spring-ai/reference/1.1/api/mcp/mcp-stateless-server-boot-starter-docs.html
 - Keycloak : https://www.keycloak.org/server/importExport ; https://www.keycloak.org/securing-apps/javascript-adapter
 - Kafka : https://kafka.apache.org/39/getting-started/docker/
+
+## Captures de demonstration
+
+Captures reelles des tests effectues sur le projet EBank.
+
+### 01 eureka
+
+![01 eureka](docs/screenshots/01-eureka.png)
+
+---
+
+### 02 swagger customers
+
+![02 swagger customers](docs/screenshots/02-swagger-customers.png)
+
+---
+
+### 03 swagger accounts
+
+![03 swagger accounts](docs/screenshots/03-swagger-accounts.png)
+
+---
+
+### 04 openfeign
+
+![04 openfeign](docs/screenshots/04-openfeign.png)
+
+---
+
+### 05 keycloak
+
+![05 keycloak](docs/screenshots/05-keycloak.png)
+
+---
+
+### 06 angular depot
+
+![06 angular depot](docs/screenshots/06-angular-depot.png)
+
+---
+
+### 07 telegram recap
+
+![07 telegram recap](docs/screenshots/07-telegram-recap.png)
+
+---
+
+### 08 angular deux canaux
+
+![08 angular deux canaux](docs/screenshots/08-angular-deux-canaux.png)
+
+---
+
+### 09 dashboard avant
+
+![09 dashboard avant](docs/screenshots/09-dashboard-avant.png)
+
+---
+
+### 10 dashboard apres
+
+![10 dashboard apres](docs/screenshots/10-dashboard-apres.png)
+
+---
+
+### 11 notification
+
+![11 notification](docs/screenshots/11-notification.png)
+
+---
+
+### 12 telegram annulation
+
+![12 telegram annulation](docs/screenshots/12-telegram-annulation.png)
+
+---
+
+### 13 notification rejeu
+
+![13 notification rejeu](docs/screenshots/13-notification-rejeu.png)
+
+---
+
+### 14 chatbot clients
+
+![14 chatbot clients](docs/screenshots/14-chatbot-clients.png)
+
+---
+
+### 15 chatbot comptes
+
+![15 chatbot comptes](docs/screenshots/15-chatbot-comptes.png)
+
+---
+
+### 16 discord autorisation
+
+![16 discord autorisation](docs/screenshots/16-discord-autorisation.png)
+
+---
+
+### 17 discord bonjour
+
+![17 discord bonjour](docs/screenshots/17-discord-bonjour.png)
+
+---
+
+### 18 discord clients
+
+![18 discord clients](docs/screenshots/18-discord-clients.png)
+
+---
+
+### 19 dashboard filtre
+
+![19 dashboard filtre](docs/screenshots/19-dashboard-filtre.png)
+
+---
+
+### 20 telegram suivi
+
+![20 telegram suivi](docs/screenshots/20-telegram-suivi.png)
+
+---
+
+### 21 espace client vide
+
+![21 espace client vide](docs/screenshots/21-espace-client-vide.png)
+
+---
+
