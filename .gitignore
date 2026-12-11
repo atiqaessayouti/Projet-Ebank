@@ -28,3 +28,5 @@ logs/
 *.trace.db
 *.jar
 *.zip
+
+/captures-ebank-github*/
